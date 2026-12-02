@@ -24,8 +24,9 @@ class Puzzle:
     def find_travel_distance(self):
         self.instructions = 'r' + self.instructions
         d = 0
-        for curr_i, next_i in zip(self.instructions, self.instructions[1:]):
-            d += self.get_distance(curr_i, next_i)
+        #for curr_i, next_i in zip(self.instructions, self.instructions[1:]):
+        #    d += self.get_distance(curr_i, next_i)
+        d = sum([self.get_distance(curr_i, next_i) for curr_i, next_i in zip(self.instructions, self.instructions[1:])])
         return d
 
     @staticmethod
