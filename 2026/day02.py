@@ -19,6 +19,7 @@ class Puzzle:
 
     def __init__(self, file):
         self.instructions = self.to_instructions(file)
+        self.max_distance = len(Puzzle.repeating_pattern)
         logger.debug(self.instructions)
 
     def find_travel_distance(self):
@@ -29,17 +30,12 @@ class Puzzle:
         d = sum([self.get_distance(curr_i, next_i) for curr_i, next_i in zip(self.instructions, self.instructions[1:])])
         return d
 
-    @staticmethod
-    def get_distance(curr_i, next_i):
+
+    def get_distance(self, curr_i, next_i):
         curr_idx = Puzzle.repeating_pattern.index(curr_i)
         next_idx = Puzzle.repeating_pattern.index(next_i)
-        if curr_idx == next_idx:
-            d = len(Puzzle.repeating_pattern)
-        elif curr_idx < next_idx:
-            d = next_idx - curr_idx
-        else:
-            d = len(Puzzle.repeating_pattern) - curr_idx + next_idx
-        return d
+        diff = next_idx - curr_idx
+        return diff if diff > 0 else self.max_distance + diff
 
     def find_travel_distance_with_rearranged_program(self):
         counter_by_instruction = {}
@@ -54,7 +50,7 @@ class Puzzle:
                 d += self.get_distance(prev_instruction, instruction)
                 counter -= 1
                 if counter > 0:
-                    d += counter * 6
+                    d += counter * self.max_distance
                 prev_instruction = instruction
         return d
 
@@ -87,7 +83,7 @@ if __name__ == '__main__':
 
     print("-----------------")
     input_file = INPUT_FILE_EXAMPLE_P2
-    print("part 1: input file is ", input_file)
+    print("part 2: input file is ", input_file)
     t0 = time.time()
     puzzle = Puzzle(input_file)
     res = TestUtils.check_result_no_arg("part2", 32, puzzle.find_travel_distance_with_rearranged_program)
@@ -96,7 +92,7 @@ if __name__ == '__main__':
 
     print("-----------------")
     input_file = INPUT_FILE
-    print("part 1: input file is ", input_file)
+    print("part 2: input file is ", input_file)
     t0 = time.time()
     puzzle = Puzzle(input_file)
     res = TestUtils.check_result_no_arg("part2", 5713, puzzle.find_travel_distance_with_rearranged_program)

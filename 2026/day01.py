@@ -58,7 +58,7 @@ if __name__ == '__main__':
 
     print("-----------------")
     input_file = INPUT_FILE_EXAMPLE
-    print("part 1: input file is ", input_file)
+    print("part 2: input file is ", input_file)
     t0 = time.time()
     puzzle = Puzzle(input_file)
     res = TestUtils.check_result("part2", 193050, puzzle.find_ids, False)
@@ -67,7 +67,7 @@ if __name__ == '__main__':
 
     print("-----------------")
     input_file = INPUT_FILE
-    print("part 1: input file is ", input_file)
+    print("part 2: input file is ", input_file)
     t0 = time.time()
     puzzle = Puzzle(input_file)
     res = TestUtils.check_result("part2", 49776384, puzzle.find_ids, False)
