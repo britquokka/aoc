@@ -13,6 +13,7 @@ class Puzzle:
     def to_tree_positions(file):
         with open(file) as f:
             grid = f.read().splitlines()
+        # it is a set when created with {}
         coords = {
             (y, x)
             for y, row in enumerate(grid)
