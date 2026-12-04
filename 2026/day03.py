@@ -28,8 +28,8 @@ class Puzzle:
 
         for s0 in self.coords:
             y0, x0 = s0
-            coords_same_x = [(y, x) for y, x in self.coords if y == y0 and x > x0]
-            for y1, x1 in coords_same_x:
+            coords_same_y = [(y, x) for y, x in self.coords if y == y0 and x > x0]
+            for y1, x1 in coords_same_y:
                 square_len = x1 - x0
                 p2 = (y1 + square_len, x1)
                 p3 = (y0 + square_len, x0)
